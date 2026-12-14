@@ -1,0 +1,18 @@
+# Run from the hello-shared directory.
+# The cross-toolchain must be installed.
+
+export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-}"
+
+if [ -n "${BOOTLIN_TOOLCHAIN_DIR:-}" ]; then
+    export PATH="$BOOTLIN_TOOLCHAIN_DIR/bin:$PATH"
+fi
+
+make clean
+make
+
+file hello libmessage.so
+
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so
